@@ -746,6 +746,67 @@
       display: block;
       width: 100%;
       border-radius: 4px;
+      cursor: zoom-in;
+    }
+
+    /* ── AGENDA FULLSCREEN ── */
+    .agenda-fullscreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.92);
+      align-items: center;
+      justify-content: center;
+      animation: modalFadeIn 0.2s ease;
+    }
+    .agenda-fullscreen.active { display: flex; }
+    .agenda-fullscreen img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 6px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+    .agenda-fs-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .agenda-fs-close:hover { color: white; }
+    .agenda-fs-prev, .agenda-fs-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: white;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .agenda-fs-prev:hover, .agenda-fs-next:hover { background: rgba(255,255,255,0.18); }
+    .agenda-fs-prev:disabled, .agenda-fs-next:disabled { opacity: 0.2; cursor: default; }
+    .agenda-fs-prev { left: 16px; }
+    .agenda-fs-next { right: 16px; }
+    .agenda-fs-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      font-weight: 600;
     }
     .agenda-nav {
       display: flex;
@@ -1233,7 +1294,7 @@
 
         <div class="agenda-drawer" id="agenda-drawer">
           <div class="agenda-slides">
-            <img id="agenda-img" src="agenda_slides/1.png" alt="Agenda slajd 1" />
+            <img id="agenda-img" src="agenda_slides/1.png" alt="Agenda slajd 1" onclick="openAgendaFs()" />
             <div class="agenda-nav">
               <button class="agenda-nav-btn" id="agenda-prev" onclick="agendaSlide(-1)" disabled>← Nazad</button>
               <span class="agenda-counter" id="agenda-counter">1 / 7</span>
@@ -1461,6 +1522,35 @@
   // Agenda slideshow
   var agendaCurrent = 1;
   var agendaTotal = 7;
+  function openAgendaFs() {
+    var fs = document.getElementById('agenda-fullscreen');
+    document.getElementById('agenda-fs-img').src = 'agenda_slides/' + agendaCurrent + '.png';
+    document.getElementById('agenda-fs-counter').textContent = agendaCurrent + ' / ' + agendaTotal;
+    document.getElementById('agenda-fs-prev').disabled = agendaCurrent === 1;
+    document.getElementById('agenda-fs-next').disabled = agendaCurrent === agendaTotal;
+    fs.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAgendaFs() {
+    document.getElementById('agenda-fullscreen').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function agendaFsClickOutside(e) {
+    if (e.target === e.currentTarget) closeAgendaFs();
+  }
+  function agendaFsSlide(dir) {
+    agendaCurrent = Math.min(agendaTotal, Math.max(1, agendaCurrent + dir));
+    document.getElementById('agenda-fs-img').src = 'agenda_slides/' + agendaCurrent + '.png';
+    document.getElementById('agenda-fs-counter').textContent = agendaCurrent + ' / ' + agendaTotal;
+    document.getElementById('agenda-fs-prev').disabled = agendaCurrent === 1;
+    document.getElementById('agenda-fs-next').disabled = agendaCurrent === agendaTotal;
+    // keep the thumbnail in sync
+    document.getElementById('agenda-img').src = 'agenda_slides/' + agendaCurrent + '.png';
+    document.getElementById('agenda-counter').textContent = agendaCurrent + ' / ' + agendaTotal;
+    document.getElementById('agenda-prev').disabled = agendaCurrent === 1;
+    document.getElementById('agenda-next').disabled = agendaCurrent === agendaTotal;
+  }
+
   function toggleAgenda() {
     var drawer = document.getElementById('agenda-drawer');
     var isOpen = drawer.classList.toggle('open');
@@ -1488,6 +1578,7 @@
   }
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
+      closeAgendaFs();
       ['self', 'business', 'zatvaranje', 'brosura'].forEach(closeModal);
     }
   });
@@ -1554,5 +1645,12 @@ $mcj(function() {
   });
 });
 </script>
+<div class="agenda-fullscreen" id="agenda-fullscreen" onclick="agendaFsClickOutside(event)">
+  <button class="agenda-fs-close" onclick="closeAgendaFs()">&times;</button>
+  <button class="agenda-fs-prev" id="agenda-fs-prev" onclick="agendaFsSlide(-1)" disabled>← Nazad</button>
+  <img id="agenda-fs-img" src="" alt="" />
+  <button class="agenda-fs-next" id="agenda-fs-next" onclick="agendaFsSlide(1)">Napred →</button>
+  <span class="agenda-fs-counter" id="agenda-fs-counter"></span>
+</div>
 </body>
 </html>
