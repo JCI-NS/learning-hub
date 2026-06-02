@@ -818,13 +818,15 @@
       background: transparent;
       border: 1.5px solid rgba(0,151,215,0.4);
       color: var(--blue);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 16px;
-      border-radius: 4px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s, border-color 0.2s;
+      flex-shrink: 0;
     }
     .agenda-nav-btn:hover { background: rgba(0,151,215,0.1); border-color: var(--blue); }
     .agenda-nav-btn:disabled { opacity: 0.3; cursor: default; }
@@ -1296,9 +1298,13 @@
           <div class="agenda-slides">
             <img id="agenda-img" src="agenda_slides/1.png" alt="Agenda slajd 1" onclick="openAgendaFs()" />
             <div class="agenda-nav">
-              <button class="agenda-nav-btn" id="agenda-prev" onclick="agendaSlide(-1)" disabled>← Nazad</button>
+              <button class="agenda-nav-btn" id="agenda-prev" onclick="agendaSlide(-1)" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
               <span class="agenda-counter" id="agenda-counter">1 / 7</span>
-              <button class="agenda-nav-btn" id="agenda-next" onclick="agendaSlide(1)">Napred →</button>
+              <button class="agenda-nav-btn" id="agenda-next" onclick="agendaSlide(1)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
             </div>
           </div>
         </div>
