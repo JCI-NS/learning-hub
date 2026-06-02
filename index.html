@@ -756,14 +756,16 @@
       inset: 0;
       z-index: 999;
       background: rgba(0,0,0,0.92);
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 16px;
       animation: modalFadeIn 0.2s ease;
     }
     .agenda-fullscreen.active { display: flex; }
     .agenda-fullscreen img {
       max-width: 92vw;
-      max-height: 88vh;
+      max-height: 78vh;
       border-radius: 6px;
       box-shadow: 0 8px 48px rgba(0,0,0,0.6);
       user-select: none;
@@ -780,30 +782,28 @@
       transition: color 0.15s;
     }
     .agenda-fs-close:hover { color: white; }
+    .agenda-fs-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
     .agenda-fs-prev, .agenda-fs-next {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
       background: rgba(255,255,255,0.08);
       border: 1.5px solid rgba(255,255,255,0.2);
       color: white;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 4px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s;
+      flex-shrink: 0;
     }
     .agenda-fs-prev:hover, .agenda-fs-next:hover { background: rgba(255,255,255,0.18); }
     .agenda-fs-prev:disabled, .agenda-fs-next:disabled { opacity: 0.2; cursor: default; }
-    .agenda-fs-prev { left: 16px; }
-    .agenda-fs-next { right: 16px; }
     .agenda-fs-counter {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
       color: rgba(255,255,255,0.5);
       font-size: 13px;
       font-weight: 600;
@@ -1647,10 +1647,16 @@ $mcj(function() {
 </script>
 <div class="agenda-fullscreen" id="agenda-fullscreen" onclick="agendaFsClickOutside(event)">
   <button class="agenda-fs-close" onclick="closeAgendaFs()">&times;</button>
-  <button class="agenda-fs-prev" id="agenda-fs-prev" onclick="agendaFsSlide(-1)" disabled>← Nazad</button>
   <img id="agenda-fs-img" src="" alt="" />
-  <button class="agenda-fs-next" id="agenda-fs-next" onclick="agendaFsSlide(1)">Napred →</button>
-  <span class="agenda-fs-counter" id="agenda-fs-counter"></span>
+  <div class="agenda-fs-controls">
+    <button class="agenda-fs-prev" id="agenda-fs-prev" onclick="agendaFsSlide(-1)" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="agenda-fs-counter" id="agenda-fs-counter"></span>
+    <button class="agenda-fs-next" id="agenda-fs-next" onclick="agendaFsSlide(1)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
 </div>
 </body>
 </html>
